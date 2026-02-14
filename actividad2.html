@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Tarea</title>
+</head>
+<body>
+    <h1> Formulario de registro - Andy :) </h1>
+    <form> 
+        Nombre:<br>
+        <input type="text" id="nombre"><br>
+        Correo:<br>
+        <input type="email" id="correo"><br>
+        Edad: <br>
+        <input type="number" id="edad"><br>
+
+        <br><button  type="button" onclick="mostrarDatos()">Mostrar Datos</button><br><br>
+        <button type="button" onclick="borrarDatos()">Borrar</button>
+    </form>
+        <div id="resultado"></div>
+
+        <script>
+            function mostrarDatos() {
+                let nombre = document.getElementById("nombre").value
+                let correo = document.getElementById("correo").value
+                let edad = document.getElementById("edad").value
+            
+
+            if (nombre == "" || correo == "" || edad == "") {
+                alert ("Completa lo que se indaca por favor :(")
+                return; 
+            }
+
+            document.getElementById("resultado").innerHTML = 
+            "Nombre: " + nombre +
+            "<br>Correo: " + correo +
+            "<br>Edad: " + edad;
+
+            document.getElementById("resultado").style.color = "DeepPink";
+            document.getElementById("resultado").style.backgroundColor = "Lavender";
+
+            console.log("Nombre:" , nombre);
+            console.log("Correo:" , correo);
+            console.log("edad: , edad");
+        }
+            function borrarDatos() {
+                document.getElementById("nombre").value = "";
+                document.getElementById("correo").value = "";
+                document.getElementById("edad").value = "";
+                document.getElementById("resultado").innerHTML = "";
+            }
+        
+        </script>
+
+</body>
+</html>
